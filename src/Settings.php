@@ -22,7 +22,7 @@ final class Settings
     #[Checkbox(new Translatable('glossary_setting_auto'), note: new Translatable('glossary_setting_auto_note'))]
     public bool $autoMark = false;
 
-    #[Choice(new Translatable('glossary_setting_mode'), ['page' => 'translate:glossary_setting_mode_page', 'section' => 'translate:glossary_setting_mode_section'])]
+    #[Choice(new Translatable('glossary_setting_mode'), ['page' => new Translatable('glossary_setting_mode_page'), 'section' => new Translatable('glossary_setting_mode_section')])]
     public string $mode = 'page';
 
     #[ArticlePicker(new Translatable('glossary_setting_page'), note: new Translatable('glossary_setting_page_note'))]

@@ -16,6 +16,22 @@ Ein Glossar für jede REDAXO-6-Website, mit oder ohne fluid:
 
 > **Kompatibel mit [fluid](https://github.com/KLXM/fluid)**, dem Bearbeiten direkt auf der Website für REDAXO 6. Das Glossar funktioniert auch ohne fluid. Mit [fluid plus](https://github.com/KLXM/fluid_plus) ist es eingebunden: Schnellglossar im Editor, Element „Glossar“, Erklärung aus fluid-Blöcken, Begriffe in interaktiven Bildern.
 
+## So sieht es aus
+
+| Markierter Begriff mit Erklärung | Übersicht A–Z |
+|---|---|
+| ![Begriff „Alternativtext“ im Text markiert, darunter das Hinweisfenster mit dem Kurztext](docs/screenshots/tooltip.png) | ![Glossar-Seite mit Buchstabenleiste und Begriffen von A bis W](docs/screenshots/overview.png) |
+
+| Detailseite eines Begriffs | Begriffe im Backend (YForm) |
+|---|---|
+| ![Detailseite „WCAG“ mit Schreibweise und Kurztext](docs/screenshots/detail.png) | ![Liste der Begriffe in YForm mit Suche nach Begriff, Online und Sprache](docs/screenshots/backend-terms.png) |
+
+| Begriff bearbeiten | Einstellungen |
+|---|---|
+| ![Formular eines Begriffs: Begriff, Schreibweisen, Kurztext, Erklärung mit dem Text-Editor von tiptap](docs/screenshots/backend-term.png) | ![Einstellungen: automatisch markieren, wie markiert wird, Seite mit dem Glossar](docs/screenshots/backend-settings.png) |
+
+Die Bilder zeigen eine Website ohne fluid, nur mit REDAXO 6, YForm, routes und tiptap.
+
 ## Installation
 
 ```bash

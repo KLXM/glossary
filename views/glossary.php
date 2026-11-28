@@ -23,7 +23,7 @@ if (null !== $term):
     ?>
 <article class="glossary glossary--term" data-glossary="off">
   <p class="glossary__back"><a href="<?= escape($here) ?>">← <?= $t('glossary_ui_back') ?></a></p>
-  <h1 class="glossary__title"><?= escape($term['term']) ?></h1>
+  <h2 class="glossary__title"><?= escape($term['term']) ?></h2>
   <?php if ($term['variants']): ?><p class="glossary__alt"><?= $t('glossary_ui_also') ?>: <?= escape(implode(', ', $term['variants'])) ?></p><?php endif ?>
   <p class="glossary__short"><?= escape($term['short']) ?></p>
   <?php if ('' !== $long): ?><div class="glossary__long"><?= $long ?></div><?php endif ?>
