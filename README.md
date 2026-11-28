@@ -14,6 +14,8 @@ Ein Glossar für jede REDAXO-6-Website, mit oder ohne fluid:
 - **Mit [fluid plus](https://github.com/KLXM/fluid_plus):** Schnellglossar im Editor auf der Website, Element
   „Glossar“, Erklärung aus fluid-Blöcken, Begriffe in interaktiven Bildern.
 
+> **Kompatibel mit [fluid](https://github.com/KLXM/fluid)**, dem Bearbeiten direkt auf der Website für REDAXO 6. Das Glossar funktioniert auch ohne fluid. Mit [fluid plus](https://github.com/KLXM/fluid_plus) ist es eingebunden: Schnellglossar im Editor, Element „Glossar“, Erklärung aus fluid-Blöcken, Begriffe in interaktiven Bildern.
+
 ## Installation
 
 ```bash
