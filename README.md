@@ -32,6 +32,10 @@ Ein Glossar für jede REDAXO-6-Website, mit oder ohne fluid:
 
 Die Bilder zeigen eine Website ohne fluid, nur mit REDAXO 6, YForm, routes und tiptap.
 
+**Mit fluid** übernimmt das Kit die Gestaltung der Erklärungen, hier auf [fluid.klxm.de](https://fluid.klxm.de):
+
+![Begriff „REDAXO“ auf fluid.klxm.de markiert, Erklärung im Stil des Kits](docs/screenshots/fluid-kit-tooltip.png)
+
 ## Installation
 
 ```bash
