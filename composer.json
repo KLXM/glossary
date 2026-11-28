@@ -1,0 +1,46 @@
+{
+    "name": "klxm/glossary",
+    "description": "Glossary for REDAXO 6: terms with spellings, short and long text, marked automatically in the text with a tooltip, overview and detail pages, schema.org – a YForm table with an interface",
+    "homepage": "https://github.com/KLXM/glossary",
+    "type": "redaxo-addon",
+    "license": "MIT",
+    "keywords": ["redaxo", "redaxo-addon", "redaxo6", "glossary", "yform", "accessibility", "seo"],
+    "authors": [
+        {"name": "Thomas Skerbis", "homepage": "https://github.com/skerbis", "role": "Lead"},
+        {"name": "KLXM Crossmedia GmbH", "homepage": "https://klxm.de"}
+    ],
+    "support": {
+        "issues": "https://github.com/KLXM/glossary/issues",
+        "source": "https://github.com/KLXM/glossary"
+    },
+    "require": {
+        "php": "^8.5",
+        "redaxo/core": "^6.0@dev",
+        "yakamara/yform": "6.x-dev || ^6.0@dev"
+    },
+    "suggest": {
+        "klxm/routes": "Clean addresses for the terms (/glossar/barrierefreiheit) and sitemap entries",
+        "klxm/tiptap": "Text editor for the long text"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5 || ^13.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Klxm\\Glossary\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Klxm\\Glossary\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "redaxo": {
+            "addon-class": "Klxm\\Glossary\\GlossaryAddon"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    }
+}
