@@ -1,10 +1,10 @@
 <?php
 
 /*
- * fluid baut auf dem Core auf – alle Tests brauchen eine gestartete REDAXO-Installation (Pfad zu deren Bootstrap in
+ * glossary baut auf dem Core auf – alle Tests brauchen eine gestartete REDAXO-Installation (Pfad zu deren Bootstrap in
  * REDAXO_BOOTSTRAP), zum Beispiel:
  *
- *     REDAXO_BOOTSTRAP=/pfad/zum/projekt/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/fluid/phpunit.dist.xml
+ *     REDAXO_BOOTSTRAP=/pfad/zum/projekt/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/glossary/phpunit.dist.xml
  *
  * Die Tests ändern keine Daten: Sie lesen nur oder prüfen Regeln ohne Datenbank.
  */

@@ -44,7 +44,7 @@ php bin/console migrate
 ```
 
 Einstellungen unter **AddOns → Glossar** (nur Admins): automatisch markieren, wie markiert wird, Seite mit dem
-Glossar. Im Code: `Klxm\Glossary\Settings::$fixed = new Settings(…)` in `Project::configure()`.
+Glossar. Im Code: in `Project::configure()` ein `Settings`-Objekt anlegen, Eigenschaften setzen (`$s = new Settings(); $s->autoMark = true;`) und `Settings::$fixed = $s` zuweisen.
 
 ## Für Entwickler
 
