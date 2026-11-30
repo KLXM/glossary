@@ -19,7 +19,6 @@
         "yakamara/yform": "6.x-dev || ^6.0@dev"
     },
     "suggest": {
-        "klxm/routes": "Clean addresses for the terms (/glossar/barrierefreiheit) and sitemap entries",
         "klxm/tiptap": "Text editor for the long text"
     },
     "require-dev": {

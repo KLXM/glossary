@@ -8,8 +8,7 @@ Ein Glossar für jede REDAXO-6-Website, mit oder ohne fluid:
   beim Darüberfahren oder Antippen. Nie in Links, Überschriften, Buttons, Navigation, Kopf, Fuß und Code. Abschalten
   für einen Bereich mit `data-glossary="off"`.
 - **Übersicht und Detailseiten** mit dem Modul „Glossar“: A–Z, je Begriff eine eigene Seite.
-- **Mit [routes](https://github.com/KLXM/routes):** schöne Adressen (`/glossar/barrierefreiheit`), Sitemap und
-  schema.org (`DefinedTerm`, `DefinedTermSet`). Ohne routes: `?begriff=…`.
+- **Adressen:** Detailseiten unter `?begriff=…`; schöne Adressen später über einen Rewriter für Datensätze.
 - **Mit [tiptap](https://github.com/KLXM/tiptap):** Text-Editor für die Erklärung.
 - **Mit [fluid plus](https://github.com/KLXM/fluid_plus):** Schnellglossar im Editor auf der Website, Element
   „Glossar“, Erklärung aus fluid-Blöcken, Begriffe in interaktiven Bildern.
@@ -30,7 +29,7 @@ Ein Glossar für jede REDAXO-6-Website, mit oder ohne fluid:
 |---|---|
 | ![Formular eines Begriffs: Begriff, Schreibweisen, Kurztext, Erklärung mit dem Text-Editor von tiptap](docs/screenshots/backend-term.png) | ![Einstellungen: automatisch markieren, wie markiert wird, Seite mit dem Glossar](docs/screenshots/backend-settings.png) |
 
-Die Bilder zeigen eine Website ohne fluid, nur mit REDAXO 6, YForm, routes und tiptap.
+Die Bilder zeigen eine Website ohne fluid, nur mit REDAXO 6, YForm und tiptap.
 
 **Mit fluid** übernimmt das Kit die Gestaltung der Erklärungen, hier auf [fluid.klxm.de](https://fluid.klxm.de):
 

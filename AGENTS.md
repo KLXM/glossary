@@ -3,7 +3,7 @@
 **klxm/glossary** ist das Glossar für REDAXO 6: Begriffe mit Schreibweisen, Kurztext und Erklärung als YForm-Tabelle,
 automatisch im Text markiert (Hinweis beim Darüberfahren oder Antippen), Übersicht A–Z und Detailseiten über das Modul
 „Glossar“. Composer: `klxm/glossary`, verlangt PHP ^8.5, `redaxo/core` ^6 und `yakamara/yform` 6; schlägt
-`klxm/routes` (schöne Adressen, Sitemap, schema.org) und `klxm/tiptap` (Editor für die Erklärung) vor. Läuft ohne
+`klxm/tiptap` (Editor für die Erklärung) vor. Läuft ohne
 fluid; `klxm/fluid_plus` verlangt es und bindet es ein (Schnellglossar, Element „Glossar“, Erklärung aus fluid-Blöcken).
 Stammt aus KLXM Studio (`Core\Glossary`) und war bis fluid 1.0.0-beta.27 Teil von fluid.
 
