@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-12-08
+
+- Composer-Angaben englisch, Hinweise auf das frühere routes entfernt.
+- Doku: Screenshots, README korrigiert.
+
 ## 1.0.0-beta.2 – 2026-11-28
 
 - Behoben: Die Einstellungsseite brach ab (fehlende `pages/index.php`), die Auswahl „Markieren“ zeigte Übersetzungsschlüssel.
