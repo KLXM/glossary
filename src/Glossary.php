@@ -7,6 +7,7 @@ use Klxm\Routes\Router;
 use Klxm\Routes\Routes;
 use Klxm\Routes\Seo\PageMeta;
 use Klxm\Routes\Sitemap;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleRevision;
 use Redaxo\Core\Core;
@@ -14,6 +15,7 @@ use Redaxo\Core\Database\Sql;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 use Redaxo\Core\Filesystem\Url;
+use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Http\Response;
 use Redaxo\Core\Language\Language;
@@ -201,7 +203,7 @@ final class Glossary
             self::bootRoutes();
         } elseif (Core::isFrontend()) {
             // without routes: detail page as {page}?begriff={slug}
-            Extension::register('PACKAGES_INCLUDED', static function (): void {
+            Extension::register(AddonsBooted::class, static function (): void {
                 $slug = Request::get(self::PARAM, 'string', '');
                 if ('' !== $slug && self::available()) {
                     foreach (self::terms() as $t) {
@@ -214,7 +216,7 @@ final class Glossary
             });
         }
         if (Core::isFrontend()) {
-            Extension::register('OUTPUT_FILTER', static fn (ExtensionPoint $ep): string => self::annotate((string) $ep->subject));
+            Extension::register(ResponseOutputFilter::class, static fn (ExtensionPoint $ep): string => self::annotate((string) $ep->subject));
         }
     }
 

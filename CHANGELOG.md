@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.4 – unveröffentlicht
+
+- An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Tooltips und Start hängen an `ResponseOutputFilter` und `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.
+
 ## 1.0.0-beta.3 – 2026-12-08
 
 - Composer-Angaben englisch, Hinweise auf das frühere routes entfernt.
