@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.5 – 2027-01-01
 
 - Entfernt: Übernahme von Begriffen und Einstellungen aus fluid (`rex_fluid_glossary`) und der Zweig für das frühere
   Routing von routes (Detailseiten `{seite}/{slug}`, Sitemap, `DefinedTerm`) – routes hat keinen eigenen Router mehr.
