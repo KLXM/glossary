@@ -2,11 +2,6 @@
 
 namespace Klxm\Glossary;
 
-use Klxm\Routes\RouteMatch;
-use Klxm\Routes\Router;
-use Klxm\Routes\Routes;
-use Klxm\Routes\Seo\PageMeta;
-use Klxm\Routes\Sitemap;
 use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleRevision;
@@ -23,15 +18,14 @@ use Redaxo\Core\Translation\I18n;
 use Redaxo\Core\Util\Str;
 use Throwable;
 
+use function array_fill;
 use function array_key_exists;
 use function array_map;
 use function array_merge;
-use function array_fill;
 use function array_slice;
+use function array_unique;
 use function array_values;
 use function count;
-use function array_unique;
-use function class_exists;
 use function html_entity_decode;
 use function implode;
 use function in_array;
@@ -45,11 +39,9 @@ use function preg_split;
 use function rtrim;
 use function str_contains;
 use function str_starts_with;
-use function stripos;
 use function strip_tags;
-use function strlen;
+use function stripos;
 use function strripos;
-use function strtolower;
 use function substr;
 use function substr_replace;
 use function trim;
@@ -59,7 +51,7 @@ use const ENT_QUOTES;
 
 /**
  * The website's glossary (after KLXM Studio, Core\Glossary, MIT): terms with spellings, short text and long text.
- * Works on its own – it needs YForm only; routes (clean addresses, sitemap) and other addons are optional.
+ * Works on its own – it needs YForm only; other addons are optional.
  *
  *  - Data: {@see GlossaryStore}, by default the YForm table rex_glossary ({@see GlossaryTable}). Other source:
  *    `Glossary::$store = new MyStore();` in Project::configure().
@@ -67,7 +59,7 @@ use const ENT_QUOTES;
  *    at the first occurrence per page or section, never in links, headings, buttons, navigation, header, footer, code;
  *    tooltip via popover. Not on the term's own detail page. Exclude: data-glossary="off" on an element.
  *  - Overview and detail pages: the module „Glossar“ ({@see Module\GlossaryModule}) or an element of another addon on
- *    one page; each term has the address {page}/{slug} (with routes) or {page}?begriff={slug}.
+ *    one page; each term has the address {page}?begriff={slug}.
  *
  * Extension points for other addons (e.g. fluid_plus): GLOSSARY_PAGE_MODULES (module keys of the overview),
  * GLOSSARY_ANNOTATE (false = do not mark this response), GLOSSARY_ASSETS (own stylesheet and script),
@@ -115,15 +107,9 @@ final class Glossary
             self::store()->terms(self::language($lang), $all));
     }
 
-    /** Address of a term: with routes {page}/{slug}, otherwise {page}?begriff={slug} */
+    /** Address of a term: {page}?begriff={slug} */
     public static function termUrl(int $page, int $languageId, string $slug): string
     {
-        if (class_exists(Router::class)) {
-            $format = Router::config()->format;
-
-            return $format->strip(Router::url($page, $languageId)) . '/' . $format->append($slug);
-        }
-
         return Url::article($page, $languageId, [self::PARAM => $slug]);
     }
 
@@ -158,13 +144,9 @@ final class Glossary
         return self::$current;
     }
 
-    /** Slug of a term: as routes would make it, otherwise transliterated by the core */
+    /** Slug of a term, transliterated by the core */
     public static function slug(string $term): string
     {
-        if (class_exists(Routes::class)) {
-            return Routes::slugify($term);
-        }
-
         return trim((string) preg_replace('~-+~', '-', Str::normalize(mb_strtolower($term), '-')), '-');
     }
 
@@ -199,10 +181,8 @@ final class Glossary
     /** @internal GlossaryAddon::boot() */
     public static function boot(): void
     {
-        if (class_exists(Router::class)) {
-            self::bootRoutes();
-        } elseif (Core::isFrontend()) {
-            // without routes: detail page as {page}?begriff={slug}
+        if (Core::isFrontend()) {
+            // detail page as {page}?begriff={slug}
             Extension::register(AddonsBooted::class, static function (): void {
                 $slug = Request::get(self::PARAM, 'string', '');
                 if ('' !== $slug && self::available()) {
@@ -218,58 +198,6 @@ final class Glossary
         if (Core::isFrontend()) {
             Extension::register(ResponseOutputFilter::class, static fn (ExtensionPoint $ep): string => self::annotate((string) $ep->subject));
         }
-    }
-
-    /** With routes: detail pages {overview}/{slug}, sitemap entries, schema.org DefinedTerm(Set) */
-    private static function bootRoutes(): void
-    {
-        Router::resolver(static function (string $full, int $lang): ?RouteMatch {
-            if ('' === $full || !self::available() || null === ($page = self::page($lang))) {
-                return null;
-            }
-            $base = (string) Routes::path($page, $lang);
-            if ('' === $base || !str_starts_with(strtolower($full), strtolower($base) . '/')) {
-                return null;
-            }
-            $slug = substr($full, strlen($base) + 1);
-            foreach (self::terms($lang) as $t) {
-                if ($t['key'] === $slug) {
-                    self::$current = $t;
-
-                    return new RouteMatch($page, $lang, [self::PARAM => $t['id']], (string) $t['url'], cacheRedirect: false,
-                        meta: new PageMeta(title: (string) $t['term'], description: (string) $t['short'], type: 'article'));
-                }
-            }
-
-            return null;
-        });
-        Sitemap::children(static function (int $id, int $lang, string $loc): iterable {
-            if (self::available() && $id === self::page($lang)) {
-                foreach (self::terms($lang) as $t) {
-                    yield ['loc' => Router::absolute((string) $t['url'])];
-                }
-            }
-        });
-        Extension::register(\Klxm\Routes\ExtensionPoint\StructuredGraph::class, static function (\Klxm\Routes\ExtensionPoint\StructuredGraph $ep): array {
-            $graph = $ep->subject;
-            $article = $ep->article;
-            if (null === ($page = self::page($article->languageId)) || $page !== $article->id) {
-                return $graph;
-            }
-            $setUrl = Router::canonical($page, $article->languageId);
-            $set = ['@type' => 'DefinedTermSet', '@id' => $setUrl . '#set', 'name' => $article->name, 'url' => $setUrl];
-            $abs = static fn (?string $u): string => Router::absolute((string) $u);
-            if (null !== ($t = self::$current)) {
-                $graph[] = ['@type' => 'DefinedTerm', '@id' => $abs($t['url']) . '#term', 'name' => $t['term'], 'description' => $t['short'],
-                    'url' => $abs($t['url']), 'inDefinedTermSet' => $set] + ($t['variants'] ? ['alternateName' => $t['variants']] : []);
-            } else {
-                $set['hasDefinedTerm'] = array_map(static fn (array $x) => ['@type' => 'DefinedTerm', '@id' => $abs($x['url']) . '#term', 'name' => $x['term'], 'url' => $abs($x['url'])],
-                    array_slice(self::terms($article->languageId), 0, 500));
-                $graph[] = $set;
-            }
-
-            return $graph;
-        });
     }
 
     // ------------------------------------------------------------------ Marking

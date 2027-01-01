@@ -10,14 +10,13 @@ use Redaxo\Core\Translation\I18n;
 
 /**
  * Glossary for REDAXO 6. The terms are a YForm table (YForm → Glossar); this addon marks them in the text, provides
- * overview and detail pages (module „Glossar“) and – with routes – clean addresses, sitemap and schema.org.
+ * overview and detail pages (module „Glossar“).
  */
 final class GlossaryAddon extends Addon
 {
     #[Override]
     public function boot(): void
     {
-        TakeOver::run();   // once: terms and settings from fluid (until 1.0.0-beta.27)
         Glossary::boot();
     }
 

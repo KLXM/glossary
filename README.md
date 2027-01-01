@@ -60,8 +60,7 @@ Extension Points für andere AddOns: `GLOSSARY_PAGE_MODULES`, `GLOSSARY_ANNOTATE
 
 ## Herkunft
 
-Aus KLXM Studio (Core\Glossary). Bis fluid 1.0.0-beta.27 Teil von fluid. Begriffe und Einstellungen werden beim
-ersten Aufruf übernommen, die alte Tabelle `rex_fluid_glossary` bleibt.
+Aus KLXM Studio (Core\Glossary).
 
 ## Lizenz
 

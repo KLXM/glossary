@@ -11,24 +11,23 @@ Stammt aus KLXM Studio (`Core\Glossary`) und war bis fluid 1.0.0-beta.27 Teil vo
 
 - `src/` (Namespace `Klxm\Glossary\`):
   - `GlossaryAddon` – Boot, Backend-Seite „Glossar → Einstellungen“ (nur Admins).
-  - `Glossary` – Fassade: `terms()`, `current()`, `termUrl()`, `annotate()`, Boot mit und ohne routes,
+  - `Glossary` – Fassade: `terms()`, `current()`, `termUrl()`, `annotate()`, Boot,
     `Glossary::$store` für eine andere Datenquelle.
   - `Annotator` – markiert Begriffe im fertigen HTML (aus KLXM Studio übernommen, Regeln im Docblock).
   - `GlossaryStore` (Schnittstelle) und `YFormGlossaryStore` (Standard), `GlossaryTable` (`#[AsTable('rex_glossary')]`),
     `Field/Language` (Sprachfeld), `Settings` (Formular des Cores, Config-Namespace `glossary`, `Settings::$fixed`).
   - `Module/GlossaryModule` – `#[AsModule('glossary.list')]`, Ausgabe über `views/glossary.php`.
-  - `TakeOver` – übernimmt einmalig Begriffe und Einstellungen aus `rex_fluid_glossary`.
 - `assets/glossary.css`, `assets/glossary.js` (Hinweisfenster per Popover), `views/`, `pages/`, `lang/`,
   `docs/screenshots/`, `tests/Unit/AnnotatorTest.php`.
 - Extension Points (Strings) für andere AddOns: `GLOSSARY_PAGE_MODULES`, `GLOSSARY_ANNOTATE`, `GLOSSARY_ASSETS`,
-  `GLOSSARY_TEXT_FIELD`, `GLOSSARY_LONG_HTML`. Mit routes zusätzlich `StructuredGraph` von routes (`DefinedTerm`).
+  `GLOSSARY_TEXT_FIELD`, `GLOSSARY_LONG_HTML`.
 
 ## Regeln
 
 - Anmeldung über Attribut-Klassen wie im Core (`#[AsModule]`, bei YForm `#[AsTable]`). Bekommt das Glossar eigene
   Attribute, tragen sie den AddOn-Namen (`#[AsGlossary…]`).
-- **Optionale Pakete nur mit `class_exists`-Guard:** routes (`Router`, `Routes`), tiptap (`Klxm\Tiptap\YForm\Editor`),
-  YForm-Klassen (`GlossaryTable` endet ohne YForm sofort). Ohne routes gilt `{seite}?begriff={slug}`.
+- **Optionale Pakete nur mit `class_exists`-Guard:** tiptap (`Klxm\Tiptap\YForm\Editor`),
+  YForm-Klassen (`GlossaryTable` endet ohne YForm sofort). Detailseiten haben die Adresse `{seite}?begriff={slug}`.
 - Texte nur über `lang/de_de.lang` und `lang/en_gb.lang` (beide pflegen). Backend in der Sprache des Profils, Übersicht,
   Detailseite und Hinweise in der Sprache der Seite (`Glossary::locale()`), Konsole englisch.
 - Code-Kommentare und Commit-Texte englisch; `CHANGELOG.md` und README deutsch.
@@ -52,5 +51,5 @@ Stammt aus KLXM Studio (`Core\Glossary`) und war bis fluid 1.0.0-beta.27 Teil vo
 - Tests: `composer install`, dann `REDAXO_BOOTSTRAP=/pfad/.tools/bootstrap.php vendor/bin/phpunit -c phpunit.dist.xml`
   – ohne `REDAXO_BOOTSTRAP` bricht `tests/bootstrap.php` ab. Die Tests lesen nur, sie ändern keine Daten.
 - In einer Installation mit YForm prüfen: `bin/console migrate` legt `rex_glossary` an; Übersicht, Detailseite und
-  Markieren mit und ohne routes ansehen.
+  Markieren ansehen.
 - Eintrag in `CHANGELOG.md`, README nachziehen.

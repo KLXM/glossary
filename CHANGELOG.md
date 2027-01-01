@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Entfernt: Übernahme von Begriffen und Einstellungen aus fluid (`rex_fluid_glossary`) und der Zweig für das frühere
+  Routing von routes (Detailseiten `{seite}/{slug}`, Sitemap, `DefinedTerm`) – routes hat keinen eigenen Router mehr.
+  Detailseiten haben die Adresse `{seite}?begriff={slug}`.
+
 ## 1.0.0-beta.4 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): Tooltips und Start hängen an `ResponseOutputFilter` und `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.
